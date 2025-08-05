@@ -15,7 +15,7 @@ public class HelloController {
     // learning roles and authorization
     @GetMapping("/hello")
     public String securedHello(Authentication auth) {
-        return "Hello, secured world! You are: " + auth.getName()+"you are permitted for"+auth.getAuthorities()	+"are you authenticated?"+auth.isAuthenticated();
+        return "Hello, secured world! You are: " + auth.getName()+". You are permitted for"+auth.getAuthorities()	+" are you authenticated?"+auth.isAuthenticated();
 
     }
 
@@ -44,14 +44,14 @@ public class HelloController {
         return "error occurred";
     }
     
-    //preauthorize usage
+    //preauthorize usage 
     @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/pre")
     public String forpreAuthorize(){
         return "worked because preauthorise expression was true";
     }
     
-    @PreAuthorize("#username == authentication.name")
+    @PreAuthorize("#username == authentication.name") // works if logged in user is same as #username value
     @GetMapping("/{username}")
     public String getMethodName(@PathVariable String username) {
         return "user matched with" + username;
