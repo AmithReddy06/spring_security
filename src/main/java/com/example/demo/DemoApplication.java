@@ -1,5 +1,6 @@
 package com.example.demo;
 
+import com.example.demo.config.JwtUtil;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.autoconfigure.domain.EntityScan;
@@ -15,8 +16,13 @@ import org.springframework.boot.SpringBootVersion;
 public class DemoApplication {
 
 	public static void main(String[] args) {
+		JwtUtil jwtUtil = new JwtUtil();
+		String token = jwtUtil.generateToken("surya@example.com");
+		System.out.println("Generated Token: " + token);
+		System.out.println("Extracted Username: " + jwtUtil.extractUsername(token));
+		System.out.println("Is Valid: " + jwtUtil.validateToken(token, "surya@example.com"));
+		System.out.println("Extracted times:"+ jwtUtil.extractExpiration(token));
 		System.out.println("using version:"+SpringBootVersion.getVersion());
 		SpringApplication.run(DemoApplication.class, args);
 	}
-
 }

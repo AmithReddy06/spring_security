@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class HelloController {
-    
+
 
     // learning roles and authorization
     @GetMapping("/hello")
